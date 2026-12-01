@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF9F6" />
+  <title>Aviso de utilidade pública 💌</title>
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: "#FAF9F6",
+            ink: { DEFAULT: "#4A3F5C", soft: "#7C7090" },
+            lav: { 100: "#F0EAFE", 200: "#E1D6FC", 300: "#CDBBF7", 400: "#B49CEE", 500: "#9A7DE2" },
+            blush: { 100: "#FFE9EF", 200: "#FFD1DC", 300: "#FFB8C9", 400: "#FF98B1" },
+            peach: { 100: "#FFEFE3", 200: "#FFD9BE", 300: "#FFC299" },
+            butter: { 100: "#FFF8D6", 200: "#FFF1A8", 300: "#FFE46B" }
+          },
+          fontFamily: {
+            display: ["Fredoka", "ui-rounded", "system-ui", "sans-serif"],
+            sans: ["Nunito", "system-ui", "-apple-system", "sans-serif"]
+          },
+          boxShadow: {
+            soft: "0 12px 40px -12px rgba(154, 125, 226, 0.35)",
+            pop: "0 10px 0 -2px rgba(154, 125, 226, 0.35)"
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Confete -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+    body { background: #FAF9F6; overflow-x: hidden; }
+
+    /* bolhas de fundo */
+    .blob { position: fixed; border-radius: 9999px; filter: blur(70px); opacity: .55; z-index: 0; pointer-events: none; animation: floaty 18s ease-in-out infinite alternate; }
+    @keyframes floaty { to { transform: translate(30px, 40px) scale(1.12); } }
+
+    /* revelar ao rolar */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* botão pulsante */
+    @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(180, 156, 238, .55); } 70% { box-shadow: 0 0 0 22px rgba(180, 156, 238, 0); } 100% { box-shadow: 0 0 0 0 rgba(180, 156, 238, 0); } }
+    .pulse-ring { animation: pulseRing 2s infinite; }
+
+    /* ticket / vale */
+    .ticket { position: relative; }
+    .ticket::before, .ticket::after {
+      content: ""; position: absolute; top: 56%; width: 22px; height: 22px; border-radius: 9999px; background: #FAF9F6;
+      box-shadow: inset 0 0 0 1px rgba(154,125,226,.18);
+    }
+    .ticket::before { left: -11px; }
+    .ticket::after { right: -11px; }
+
+    @keyframes stamp { 0% { opacity: 0; transform: scale(2.4) rotate(-26deg); } 60% { opacity: 1; transform: scale(.92) rotate(-12deg); } 100% { opacity: 1; transform: scale(1) rotate(-12deg); } }
+    .stamp-in { animation: stamp .55s cubic-bezier(.2, .9, .3, 1.2) both; }
+
+    @keyframes wiggle { 20%, 60% { transform: rotate(-2.5deg); } 40%, 80% { transform: rotate(2.5deg); } }
+    .wiggle { animation: wiggle .5s; }
+
+    @keyframes popIn { from { opacity: 0; transform: translateY(24px) scale(.9); } to { opacity: 1; transform: none; } }
+    .pop-in { animation: popIn .45s cubic-bezier(.2, .9, .3, 1.2) both; }
+
+    @keyframes bob { 50% { transform: translateY(-8px) rotate(4deg); } }
+    .bob { animation: bob 3.5s ease-in-out infinite; }
+
+    /* botão fugitivo */
+    #noBtn.fleeing { position: fixed; z-index: 45; transition: left .28s cubic-bezier(.3, 1.4, .5, 1), top .28s cubic-bezier(.3, 1.4, .5, 1), transform .2s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-ink antialiased">
+
+  <!-- bolhas decorativas -->
+  <div class="blob bg-lav-200 w-72 h-72 -top-20 -left-24" aria-hidden="true"></div>
+  <div class="blob bg-blush-200 w-80 h-80 top-1/3 -right-32" style="animation-delay:-6s" aria-hidden="true"></div>
+  <div class="blob bg-peach-200 w-72 h-72 bottom-0 -left-20" style="animation-delay:-11s" aria-hidden="true"></div>
+
+  <main class="relative z-10 mx-auto max-w-xl px-5 pb-24">
+
+    <!-- ================= 1. HERO ================= -->
+    <header class="flex min-h-[100svh] flex-col items-center justify-center py-12 text-center">
+      <div class="bob mb-5 text-6xl" aria-hidden="true">💌</div>
+
+      <span class="mb-5 inline-block rounded-full bg-butter-200 px-4 py-1.5 font-display text-xs font-semibold uppercase tracking-widest text-ink shadow-sm">
+        🚨 comunicado oficial
+      </span>
+
+      <h1 class="font-display text-[1.9rem] font-semibold leading-tight text-ink sm:text-4xl">
+        Aviso de utilidade pública:
+        <span class="mt-1 block bg-gradient-to-r from-lav-500 via-blush-400 to-peach-300 bg-clip-text text-transparent">
+          Não é aniversário, não é mêsversário e não é feriado.
+        </span>
+      </h1>
+
+      <p class="mt-6 max-w-md text-base leading-relaxed text-ink-soft sm:text-lg">
+        Eu só estava aqui à toa e pensei: <em class="not-italic font-semibold text-ink">"Vou gastar meus neurônios criando um site só pra tirar um sorrisinho bobo da sua cara hoje"</em>.
+      </p>
+
+      <button id="heroBtn" type="button"
+        class="pulse-ring mt-10 rounded-full bg-gradient-to-r from-lav-400 to-blush-300 px-8 py-4 font-display text-lg font-semibold text-white shadow-soft transition-all duration-300 hover:-translate-y-1 hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-lav-300">
+        Verificar se funcionou
+      </button>
+      <p class="mt-4 text-xs text-ink-soft">(clica aí, não morde 🐾)</p>
+    </header>
+
+    <!-- ================= 2. DETECTOR DE SORRISO BOBO ================= -->
+    <section id="detector" class="reveal scroll-mt-6 py-10">
+      <div class="rounded-3xl border border-white bg-white/80 p-6 shadow-soft backdrop-blur sm:p-8">
+        <div class="flex items-center gap-3">
+          <div class="grid h-12 w-12 place-items-center rounded-2xl bg-lav-100 text-2xl" aria-hidden="true">🔍</div>
+          <div>
+            <h2 class="font-display text-xl font-semibold leading-tight sm:text-2xl">Detector de Sorriso Bobo™</h2>
+            <p class="text-xs text-ink-soft">versão beta, testado em 1 (uma) pessoa: você</p>
+          </div>
+        </div>
+
+        <ul id="scanSteps" class="mt-6 space-y-3 text-sm sm:text-base">
+          <li class="flex items-start gap-3 rounded-2xl bg-cream px-4 py-3 text-ink-soft transition-all duration-300" data-step>
+            <span class="mt-0.5" data-icon>⏳</span><span>Escaneando expressão facial...</span>
+          </li>
+          <li class="flex items-start gap-3 rounded-2xl bg-cream px-4 py-3 text-ink-soft transition-all duration-300" data-step>
+            <span class="mt-0.5" data-icon>⏳</span><span>Detectando motivo de bico ou estresse da rotina...</span>
+          </li>
+          <li class="flex items-start gap-3 rounded-2xl bg-cream px-4 py-3 text-ink-soft transition-all duration-300" data-step>
+            <span class="mt-0.5" data-icon>⏳</span><span>Calculando nível de sorriso bobo...</span>
+          </li>
+        </ul>
+
+        <div class="mt-6 h-4 w-full overflow-hidden rounded-full bg-lav-100" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barWrap">
+          <div id="bar" class="h-full w-0 rounded-full bg-gradient-to-r from-lav-300 via-blush-300 to-peach-200 transition-all duration-700 ease-out"></div>
+        </div>
+        <div class="mt-2 text-right font-display text-sm font-semibold text-lav-500" id="pct">0%</div>
+
+        <div id="scanResult" class="mt-4 hidden rounded-2xl bg-butter-100 p-4 text-center font-display text-base font-semibold leading-snug text-ink sm:text-lg">
+          Resultado: 100% de chance de você estar rindo do quão aleatório isso aqui é. 😄
+        </div>
+
+        <button id="scanBtn" type="button"
+          class="mt-6 w-full rounded-2xl bg-lav-400 px-6 py-3.5 font-display text-base font-semibold text-white shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-lav-500 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60">
+          Iniciar escaneamento
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= 3. BOTÃO FUGITIVO ================= -->
+    <section id="game" class="reveal scroll-mt-6 py-10">
+      <div class="rounded-3xl border border-white bg-white/80 p-6 text-center shadow-soft backdrop-blur sm:p-8">
+        <div class="text-4xl" aria-hidden="true">🤭</div>
+        <h2 class="mt-3 font-display text-2xl font-semibold leading-tight sm:text-3xl">Você admite que achou isso fofo?</h2>
+        <p class="mt-2 text-sm text-ink-soft">Responde com sinceridade. Eu saberei se mentir.</p>
+
+        <div id="gameArena" class="mt-8 flex min-h-[132px] flex-col items-stretch justify-center gap-4 sm:flex-row sm:items-center sm:justify-center">
+          <button id="yesBtn" type="button"
+            class="rounded-2xl bg-gradient-to-r from-blush-300 to-peach-200 px-8 py-4 font-display text-lg font-semibold text-ink shadow-soft transition-all duration-300 hover:-translate-y-1 hover:scale-105 active:scale-95">
+            Sim, achei 💖
+          </button>
+
+          <!-- espaço reservado para o botão não "pular" o layout quando fugir -->
+          <div id="noSlot" class="flex items-center justify-center sm:min-w-[11rem]">
+            <button id="noBtn" type="button"
+              class="rounded-2xl border-2 border-lav-200 bg-white px-6 py-3.5 font-display text-base font-semibold text-ink-soft shadow-sm touch-none">
+              Não, achei besta
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. VALE-NADA ================= -->
+    <section id="vales" class="reveal scroll-mt-6 py-10">
+      <div class="text-center">
+        <span class="inline-block rounded-full bg-peach-200 px-4 py-1.5 font-display text-xs font-semibold uppercase tracking-widest">cardápio de vale-nada</span>
+        <h2 class="mt-4 font-display text-2xl font-semibold leading-tight sm:text-3xl">Cupons 100% reais, 0% burocracia</h2>
+        <p class="mx-auto mt-2 max-w-sm text-sm text-ink-soft">Toca no cupom pra resgatar. Validade: sempre. Limite: o bom senso.</p>
+      </div>
+
+      <div id="vouchers" class="mt-8 grid gap-5 sm:grid-cols-2"></div>
+
+      <p id="voucherCount" class="mt-6 text-center text-sm font-semibold text-lav-500"></p>
+    </section>
+
+    <!-- ================= 4.5 SÓ ENTRE NÓS (o coração do site) ================= -->
+<section id="entreNos" class="reveal scroll-mt-6 py-12">
+  <div class="text-center">
+    <span class="inline-block rounded-full bg-blush-200 px-4 py-1.5 font-display text-xs font-semibold uppercase tracking-widest">🚫 sigilo nível máximo</span>
+    <h2 class="mt-4 font-display text-2xl font-semibold leading-tight sm:text-3xl">
+      Agora a parte que eu <span class="bg-gradient-to-r from-blush-400 to-lav-500 bg-clip-text text-transparent">realmente</span> queria dizer
+    </h2>
+    <p class="mx-auto mt-2 max-w-sm text-sm text-ink-soft">
+      Sem piadinha, sem confete. Só eu sendo sincero por 30 segundos.
+    </p>
+  </div>
+
+  <!-- envelope lacrado -->
+  <div id="envelopeWrap" class="mx-auto mt-8 max-w-md">
+    <button id="envelopeBtn" type="button"
+      class="group w-full rounded-3xl border-2 border-dashed border-blush-300 bg-white p-8 text-center shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-pop focus:outline-none focus-visible:ring-4 focus-visible:ring-blush-200">
+      <div class="text-5xl transition-transform duration-500 group-hover:scale-110" aria-hidden="true">💌</div>
+      <p class="mt-3 font-display text-lg font-semibold">Tem uma carta lacrada aqui pra você</p>
+      <p class="mt-1 text-xs text-ink-soft">(sim, eu escrevi. sim, deu trabalho. sim, vale a pena)</p>
+      <span class="mt-4 inline-block rounded-full bg-blush-100 px-4 py-1.5 font-display text-xs font-semibold uppercase tracking-widest text-blush-400">abrir carta 💗</span>
+    </button>
+
+    <div id="letter" class="hidden mt-4 rounded-3xl border border-white bg-white/90 p-6 shadow-soft sm:p-8">
+      <p class="font-display text-xs font-semibold uppercase tracking-widest text-lav-500">pra você, com todo o meu carinho</p>
+      <div id="letterBody" class="mt-4 space-y-4 text-[15px] leading-relaxed text-ink sm:text-base">
+        <!-- ✏️ SUBSTITUA OS TEXTOS ABAIXO PELOS SEUS -->
+        <p>Oi, amor.</p>
+        <p>
+          Eu passei um tempinho pensando no que escrever aqui e percebi uma coisa:
+          <strong class="text-ink">é muito fácil falar de você quando eu não preciso explicar o porquê.</strong>
+          Porque o porquê tá em tudo. Tá no jeito que você ri de coisa boba, no jeito que você
+          fica bravinha (direto kkkkkkkk) e depois esquece, no jeito que você me conta seu dia como se eu tivesse vivido ele com você.
+        </p>
+        <p>
+          Eu fiz esse site porque queria te dar um motivo bobo pra sorrir hoje.
+          Mas a verdade é que <em class="not-italic font-semibold text-ink">o motivo de eu sorrir é você</em>.
+          Sempre foi.
+        </p>
+        <p>
+          Se você chegou até aqui, é porque abriu, leu e provavelmente tá sorrindo (eu espero).
+          Missão cumprida. Mas antes de fechar, deixa eu te lembrar de uma coisa:
+          <strong class="text-ink">eu tô orgulhoso de você.</strong>
+          Pelo que você tá construindo, pelo jeito que você lida com as coisas, por mais copmplexa que esteja usa situação, por você ser você.
+          Mesmo nos dias que você acha que não tá dando conta — você tá.
+        </p>
+        <p class="pt-2 font-display text-lg font-semibold text-lav-500">
+          Obrigado por existir. 🤍
+        </p>
+        <p class="text-right font-display text-sm font-semibold text-ink-soft">— eu</p>
+      </div>
+
+      <div class="mt-6 rounded-2xl bg-butter-100 p-4 text-center">
+        <p class="font-display text-sm font-semibold text-ink">P.S.: você acabou de desbloquear um segredo 🔓</p>
+        <p class="mt-1 text-xs text-ink-soft">rola mais um pouquinho pra ver o que eu escondi no final...</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- ================= 5. MENSAGEM FINAL ================= -->
+    <section id="final" class="reveal scroll-mt-6 py-10">
+      <div class="rounded-3xl border-2 border-dashed border-lav-300 bg-white/90 p-7 text-center shadow-soft sm:p-9">
+        <div class="text-4xl" aria-hidden="true">🌷</div>
+        <blockquote class="mt-4 font-display text-lg font-medium leading-relaxed text-ink sm:text-xl">
+          “Só queria te lembrar de dar uma respirada funda e não deixar o estresse vencer hoje. Vai lá conquistar o mundo (ou só descansar um pouco), mas com um sorriso no rosto. Beijo!”
+        </blockquote>
+
+        <a id="waBtn" href="#" target="_blank" rel="noopener noreferrer"
+          class="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-[#5BD68A] px-7 py-4 font-display text-base font-semibold text-white shadow-soft transition-all duration-300 hover:-translate-y-1 hover:scale-105 active:scale-95">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.2.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg>
+          Enviar reação no WhatsApp
+        </a>
+      </div>
+
+      <p class="mt-10 text-center text-xs text-ink-soft">feito com neurônios desperdiçados, mas com muito carinho 🧠💛</p>
+    </section>
+
+    <!-- ================= 6. SEGREDO DESBLOQUEADO ================= -->
+<section id="secret" class="hidden scroll-mt-6 py-10">
+  <div class="rounded-3xl border-2 border-lav-300 bg-gradient-to-br from-lav-100 via-blush-100 to-peach-100 p-7 text-center shadow-soft sm:p-9">
+    <div class="bob text-5xl" aria-hidden="true">🎁</div>
+    <h2 class="mt-4 font-display text-2xl font-semibold leading-tight sm:text-3xl">Você desbloqueou o prêmio final</h2>
+    <p class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-soft sm:text-base">
+      Não é cupom, não é confete. É só um pedido:
+    </p>
+    <p class="mt-4 font-display text-lg font-semibold leading-relaxed text-ink sm:text-xl">
+      “Me manda uma mensagem agora. Só um <span class="text-blush-400">"oi"</span>.<br class="hidden sm:block" />
+      Eu quero saber que você chegou até o fim. 💌”
+    </p>
+    <button id="secretBtn" type="button"
+      class="mt-6 rounded-full bg-gradient-to-r from-lav-400 to-blush-300 px-7 py-4 font-display text-base font-semibold text-white shadow-soft transition-all duration-300 hover:-translate-y-1 hover:scale-105 active:scale-95">
+      Aceitar o prêmio e te mandar oi 💖
+    </button>
+  </div>
+</section>
+  </main>
+
+  <!-- ================= MODAL ================= -->
+  <div id="modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-ink/40 p-5 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="pop-in w-full max-w-sm rounded-3xl bg-white p-7 text-center shadow-soft">
+      <div id="modalEmoji" class="text-5xl" aria-hidden="true">🎉</div>
+      <h3 id="modalTitle" class="mt-3 font-display text-xl font-semibold"></h3>
+      <p id="modalText" class="mt-2 leading-relaxed text-ink-soft"></p>
+      <button id="modalClose" type="button"
+        class="mt-6 rounded-2xl bg-lav-400 px-7 py-3 font-display font-semibold text-white transition-all duration-300 hover:bg-lav-500 active:scale-95">
+        Tá bom, tá bom 😌
+      </button>
+    </div>
+  </div>
+
+<script>
+/* ==========================================================
+   ✏️  CONFIGURE AQUI
+   ========================================================== */
+// 👉 Seu número no formato internacional, SÓ DÍGITOS (ex.: 5511999998888).
+//    É pra ONDE a reação dela vai chegar. Se deixar vazio, o WhatsApp
+//    abre pedindo pra ela escolher o contato.
+const WHATSAPP_NUMBER = "+5511969016799";
+
+const WHATSAPP_TEXT = "Acabei de ver o site e você não presta kkkkk";
+
+/* Cupons (Vale-Nada). Edite os textos à vontade. */
+const VOUCHERS = [
+  { emoji: "🎧", title: "Vale-Áudio de fofoca",  text: "Dá direito a me contar qualquer história longa e caótica enquanto eu escuto atentamente.", bg: "bg-lav-100" },
+  { emoji: "🍩", title: "Vale-Comida",           text: "Válido para eu pagar um lanche/doce sem você precisar decidir onde quer ir por 40 minutos.", bg: "bg-peach-100" },
+  { emoji: "🫶", title: "Vale-Paciência",        text: "Resgata 10 minutos de eu concordando com você em qualquer reclamação do dia.", bg: "bg-blush-100" },
+  { emoji: "🌤️", title: "Pausa no estresse",     text: "Um carinho virtual e um lembrete de que você dá conta de tudo, mesmo quando a rotina parece um caos.", bg: "bg-butter-100" }
+];
+
+/* Frases do botão fugitivo */
+const NO_TEXTS = [
+  "Certeza?", "Tem certeza mesmo?", "Errou o clique!", "Não adianta tentar",
+  "Olha o dedo!", "Quase! Mentira.", "Hihi, fui", "Desiste, vai 😌"
+];
+
+/* ==========================================================
+   ⚙️  CÓDIGO
+   ========================================================== */
+const $ = (s, el = document) => el.querySelector(s);
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const COLORS = ["#B49CEE", "#FFB8C9", "#FFD9BE", "#FFF1A8", "#CDBBF7"];
+
+/* ---- Confete (não quebra se a CDN falhar) ---- */
+function boom(opts = {}) {
+  if (typeof confetti !== "function" || reduceMotion) return;
+  confetti({ particleCount: 90, spread: 75, startVelocity: 38, origin: { y: 0.7 }, colors: COLORS, ...opts });
+}
+function bigBoom() {
+  boom({ particleCount: 120, angle: 60, origin: { x: 0, y: 0.75 } });
+  boom({ particleCount: 120, angle: 120, origin: { x: 1, y: 0.75 } });
+}
+
+/* ---- Modal ---- */
+const modal = $("#modal");
+function showModal(emoji, title, text, btnLabel) {
+  $("#modalEmoji").textContent = emoji;
+  $("#modalTitle").textContent = title;
+  $("#modalText").textContent = text;
+  if (btnLabel) $("#modalClose").textContent = btnLabel;
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+  document.body.style.overflow = "hidden";
+  $("#modalClose").focus();
+}
+function closeModal() {
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+  document.body.style.overflow = "";
+}
+$("#modalClose").addEventListener("click", closeModal);
+modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+/* ---- Reveal ao rolar ---- */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+/* ---- 1. Hero ---- */
+$("#heroBtn").addEventListener("click", () => {
+  boom({ particleCount: 70, spread: 100, origin: { y: 0.6 } });
+  $("#detector").classList.add("in");
+  setTimeout(() => $("#detector").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }), 350);
+});
+
+/* ---- 2. Detector de Sorriso Bobo ---- */
+(function detector() {
+  const steps = [...document.querySelectorAll("[data-step]")];
+  const bar = $("#bar"), pct = $("#pct"), wrap = $("#barWrap"), result = $("#scanResult"), btn = $("#scanBtn");
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  let running = false;
+
+  function setProgress(v) {
+    bar.style.width = v + "%";
+    pct.textContent = v + "%";
+    wrap.setAttribute("aria-valuenow", v);
+  }
+  function reset() {
+    setProgress(0);
+    result.classList.add("hidden");
+    steps.forEach((s) => {
+      s.querySelector("[data-icon]").textContent = "⏳";
+      s.classList.remove("bg-lav-100", "text-ink", "scale-[1.02]");
+      s.classList.add("bg-cream", "text-ink-soft");
+    });
+  }
+
+  btn.addEventListener("click", async () => {
+    if (running) return;
+    running = true;
+    btn.disabled = true;
+    btn.textContent = "Escaneando... 🔬";
+    reset();
+    await wait(300);
+
+    const targets = [33, 66, 100];
+    for (let i = 0; i < steps.length; i++) {
+      const s = steps[i];
+      s.classList.remove("bg-cream", "text-ink-soft");
+      s.classList.add("bg-lav-100", "text-ink", "scale-[1.02]");
+      s.querySelector("[data-icon]").textContent = "🔄";
+      setProgress(targets[i] - 15);
+      await wait(900);
+      setProgress(targets[i]);
+      s.querySelector("[data-icon]").textContent = "✅";
+      s.classList.remove("scale-[1.02]");
+      await wait(450);
+    }
+
+    result.classList.remove("hidden");
+    result.classList.add("pop-in");
+    boom({ particleCount: 60, origin: { y: 0.5 } });
+    btn.disabled = false;
+    btn.textContent = "Escanear de novo";
+    running = false;
+
+    // dica pra seguir para o próximo bloco
+    setTimeout(() => $("#game").classList.add("in"), 200);
+  });
+})();
+
+/* ---- 3. Botão fugitivo ---- */
+(function runaway() {
+  const noBtn = $("#noBtn"), yesBtn = $("#yesBtn"), slot = $("#noSlot");
+  let fleeing = false, dodges = 0, lastDodge = 0, surrendered = false;
+
+  function reserveSlot() {
+    // trava o tamanho do slot para o layout não "pular" quando o botão sair do fluxo
+    const r = noBtn.getBoundingClientRect();
+    slot.style.minWidth = r.width + "px";
+    slot.style.minHeight = r.height + "px";
+  }
+
+  function randomSpot() {
+    const m = 16;
+    const w = noBtn.offsetWidth, h = noBtn.offsetHeight;
+    const maxX = Math.max(m, innerWidth - w - m);
+    const maxY = Math.max(m, innerHeight - h - m);
+    const avoid = [yesBtn.getBoundingClientRect(), noBtn.getBoundingClientRect()];
+    let x, y, tries = 0;
+    do {
+      x = m + Math.random() * (maxX - m);
+      y = m + Math.random() * (maxY - m);
+      tries++;
+    } while (tries < 25 && avoid.some((a) =>
+      x < a.right + 16 && x + w > a.left - 16 && y < a.bottom + 16 && y + h > a.top - 16));
+    return { x, y };
+  }
+
+  function dodge() {
+    const now = Date.now();
+    if (now - lastDodge < 160 || surrendered) return;
+    lastDodge = now;
+
+    if (!fleeing) {
+      reserveSlot();
+      const r = noBtn.getBoundingClientRect();
+      // O card tem backdrop-filter, o que faz "position: fixed" valer só dentro dele.
+      // Por isso o botão é movido para o <body> antes de fugir.
+      document.body.appendChild(noBtn);
+      noBtn.classList.add("fleeing");
+      noBtn.style.left = r.left + "px";
+      noBtn.style.top = r.top + "px";
+      noBtn.style.width = r.width + "px";
+      fleeing = true;
+      void noBtn.offsetWidth; // aplica a posição inicial antes de animar
+    }
+
+    // troca o texto ANTES de medir, para o tamanho novo caber na tela
+    noBtn.style.width = "auto";
+    noBtn.textContent = NO_TEXTS[dodges % NO_TEXTS.length];
+    const { x, y } = randomSpot();
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    noBtn.style.transform = `rotate(${(Math.random() * 12 - 6).toFixed(1)}deg)`;
+    dodges++;
+    if (navigator.vibrate) navigator.vibrate(12);
+  }
+
+  // cursor ou dedo chegando perto
+  noBtn.addEventListener("mouseover", dodge);
+  noBtn.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") dodge(); });
+  noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); dodge(); }, { passive: false });
+  noBtn.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") e.preventDefault(); });
+
+  // proximidade: foge antes de o cursor encostar
+  addEventListener("pointermove", (e) => {
+    if (surrendered) return;
+    const r = noBtn.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    if (Math.hypot(e.clientX - cx, e.clientY - cy) < Math.max(r.width, r.height) * 0.95 && e.clientY > 0) {
+      if (fleeing || e.pointerType === "mouse") dodge();
+    }
+  }, { passive: true });
+
+  // se mesmo assim conseguir clicar (teclado, por ex.)
+  noBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (dodges >= 12) {
+      surrendered = true;
+      noBtn.classList.remove("fleeing");
+      noBtn.removeAttribute("style");
+      noBtn.style.display = "none";
+      boom({ particleCount: 40 });
+      showModal("🏳️", "Ok, você venceu", "Vou fingir que você achou fofo. Eu sei que você sorriu pelo menos um pouquinho. 😌", "Aceito a derrota");
+    } else {
+      dodge();
+    }
+  });
+
+  addEventListener("resize", () => {
+    if (!fleeing || surrendered) return;
+    const r = noBtn.getBoundingClientRect();
+    if (r.right > innerWidth || r.bottom > innerHeight) dodge();
+  });
+
+  // botão "Sim"
+  yesBtn.addEventListener("click", () => {
+    surrendered = true;
+    noBtn.style.display = "none";
+    bigBoom();
+    showModal("🥰", "Eu sabia.", "Seu sorriso bobo já foi registrado com sucesso nos nossos servidores.", "Tá bom, tá bom 😌");
+    setTimeout(() => $("#vales").classList.add("in"), 200);
+  });
+})();
+
+/* ---- 4. Vale-Nada ---- */
+(function vouchers() {
+  const grid = $("#vouchers"), counter = $("#voucherCount");
+  let redeemed = 0;
+
+  VOUCHERS.forEach((v, i) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.setAttribute("aria-pressed", "false");
+    card.className = `ticket relative overflow-hidden rounded-3xl border-2 border-dashed border-lav-300 ${v.bg} p-6 text-left shadow-soft transition-all duration-300 hover:-translate-y-1 hover:rotate-[-1deg] active:scale-[.98] focus:outline-none focus-visible:ring-4 focus-visible:ring-lav-300`;
+    card.innerHTML = `
+      <div class="flex items-center justify-between">
+        <span class="text-3xl" aria-hidden="true">${v.emoji}</span>
+        <span class="rounded-full bg-white/80 px-3 py-1 font-display text-[10px] font-semibold uppercase tracking-widest text-lav-500">🎟️ vale nº ${String(i + 1).padStart(2, "0")}</span>
+      </div>
+      <h3 class="mt-4 font-display text-lg font-semibold leading-tight">${v.title}</h3>
+      <p class="mt-2 text-sm leading-relaxed text-ink-soft">${v.text}</p>
+      <div class="mt-5 border-t-2 border-dashed border-lav-300/70 pt-3 text-center font-display text-xs font-semibold uppercase tracking-widest text-lav-500">toque para resgatar</div>
+      <div class="stamp-wrap pointer-events-none absolute inset-0 hidden place-items-center bg-white/55 backdrop-blur-[1.5px]">
+        <div class="stamp-in rounded-2xl border-4 border-[#E0627A] px-4 py-2 text-center font-display text-base font-bold uppercase leading-tight tracking-wider text-[#E0627A] sm:text-lg">
+          Resgatado<br />com sucesso! 🧾
+        </div>
+      </div>`;
+
+    card.addEventListener("click", () => {
+      if (card.getAttribute("aria-pressed") === "true") {
+        card.classList.remove("wiggle"); void card.offsetWidth; card.classList.add("wiggle");
+        return;
+      }
+      card.setAttribute("aria-pressed", "true");
+      const wrap = card.querySelector(".stamp-wrap");
+      wrap.classList.remove("hidden"); wrap.classList.add("grid");
+      card.querySelector(".border-t-2").textContent = "✓ já resgatado";
+      redeemed++;
+      const r = card.getBoundingClientRect();
+      boom({ particleCount: 45, spread: 60, origin: { x: (r.left + r.width / 2) / innerWidth, y: (r.top + r.height / 2) / innerHeight } });
+      if (navigator.vibrate) navigator.vibrate(25);
+      counter.textContent = redeemed === VOUCHERS.length
+        ? "Todos resgatados! Você é oficialmente a cliente mais premium do mundo 👑"
+        : `${redeemed} de ${VOUCHERS.length} cupons resgatados`;
+      if (redeemed === VOUCHERS.length) { bigBoom(); $("#final").classList.add("in"); }
+    });
+    grid.appendChild(card);
+  });
+})();
+
+/* ---- 4.5 Carta + segredo ---- */
+(function letterAndSecret() {
+  const envelopeBtn = $("#envelopeBtn");
+  const letter = $("#letter");
+  const secret = $("#secret");
+
+  envelopeBtn.addEventListener("click", () => {
+    envelopeBtn.disabled = true;
+    envelopeBtn.style.opacity = "0.6";
+    envelopeBtn.querySelector("p").textContent = "carta aberta... 📬";
+    setTimeout(() => {
+      envelopeBtn.parentElement.querySelector("button").style.display = "none";
+      letter.classList.remove("hidden");
+      letter.classList.add("pop-in");
+      letter.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+      bigBoom();
+      // desbloqueia o segredo
+      setTimeout(() => {
+        secret.classList.remove("hidden");
+        secret.classList.add("in");
+        secret.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      }, 2200);
+    }, 600);
+  });
+
+  $("#secretBtn").addEventListener("click", () => {
+    bigBoom();
+    showModal(
+      "💌",
+      "Missão cumprida",
+      "Agora sim. Esse site todo existiu só pra chegar nesse momento. Agora vai lá me mandar o 'oi'. 😌",
+      "Já tô indo 😊"
+    );
+  });
+})();
+
+/* ---- 5. WhatsApp ---- */
+(function whatsapp() {
+  const base = "https://wa.me/" + WHATSAPP_NUMBER.replace(/\D/g, "");
+  $("#waBtn").href = base + "?text=" + encodeURIComponent(WHATSAPP_TEXT);
+  $("#waBtn").addEventListener("click", () => boom({ particleCount: 60, origin: { y: 0.8 } }));
+})();
+</script>
+</body>
+</html>
