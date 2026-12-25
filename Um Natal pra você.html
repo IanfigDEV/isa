@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Um Natal pra você</title>
+<meta name="claude:search" content="Cartão de Natal interativo em português. Você abre um presente, acende os enfeites de uma árvore, lê um recado em cada um e no fim abre uma carta, com neve, música e fogos.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ouro:#ffd479;--creme:#fff6e6;--vermelho:#c8324a}
+body{font-family:Nunito,system-ui,sans-serif;background:radial-gradient(circle at 50% 0,#243a73,#0b1230 60%,#060a1c) fixed;color:var(--creme);min-height:100vh;text-align:center;overflow-x:hidden}
+h1,h2,.cursiva{font-family:'Dancing Script',cursive;color:var(--ouro);line-height:1.15}
+button{font:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
+.btn{background:var(--vermelho);color:#fff;font-weight:700;padding:14px 28px;border-radius:40px;box-shadow:0 6px 24px #c8324a66}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.cena{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px;gap:16px;animation:entra .9s ease}
+#c2{padding-top:66px}
+@keyframes entra{from{opacity:0;transform:translateY(20px)}}
+#som{position:fixed;top:12px;right:12px;z-index:8;background:#ffffff1f;color:#fff;border-radius:30px;padding:8px 14px}
+#presente{background:none;animation:pula 2s infinite}
+@keyframes pula{0%,70%,100%{transform:none}76%{transform:rotate(-6deg) scale(1.05)}84%{transform:rotate(6deg) scale(1.05)}92%{transform:rotate(-3deg)}}
+h1{font-size:2.7rem}h2{font-size:2.1rem}
+</style>
+<canvas id="ceu"></canvas>
+<button id="som" hidden>🔊 música</button>
+
+<section class="cena" id="c1">
+  <h1 id="ola">Ei, você…</h1>
+  <p>O Papai Noel passou aqui e deixou uma coisa com o seu nome.</p>
+  <button id="presente" aria-label="Abrir o presente">
+    <svg width="180" height="180" viewBox="0 0 180 180">
+      <rect x="25" y="75" width="130" height="95" rx="8" fill="#c8324a"/>
+      <rect x="15" y="55" width="150" height="30" rx="6" fill="#e0475f"/>
+      <rect x="78" y="55" width="24" height="115" fill="#ffd479"/>
+      <path d="M90 55C60 5 25 40 90 55C155 40 120 5 90 55Z" fill="none" stroke="#ffd479" stroke-width="10" stroke-linejoin="round"/>
+    </svg>
+  </button>
+  <p><b>Toque no presente</b></p>
+</section>
+
+<style>
+#arvore{position:relative;width:min(340px,92vw,48vh);aspect-ratio:300/390}
+#arvore svg{width:100%;height:100%}
+.bola{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;background:#56618c;font-size:20px;box-shadow:inset -5px -6px 10px #0006;animation:chama 1.8s infinite}
+@keyframes chama{50%{transform:scale(1.14)}}
+.bola.acesa{animation:none;background:var(--c);box-shadow:0 0 18px 6px var(--c),inset -5px -6px 10px #0004}
+#estrela{fill:#56618c;transition:fill 1s,filter 1s}
+#estrela.on{fill:#ffd479;filter:drop-shadow(0 0 14px #ffd479)}
+#recado{min-height:96px;max-width:360px;background:#ffffff14;border:1px solid #ffd47955;border-radius:18px;padding:16px;display:flex;align-items:center;justify-content:center;line-height:1.5}
+</style>
+<section class="cena" id="c2" hidden>
+  <h2>Acende a nossa árvore?</h2>
+  <p>Aqui não neva no Natal, então eu trouxe neve pra você.<br>Cada enfeite guarda um recado. <b id="conta">0 de 7</b></p>
+  <div id="arvore">
+    <svg viewBox="0 0 300 390">
+      <rect x="130" y="325" width="40" height="50" rx="4" fill="#7a4a2b"/>
+      <path d="M150 45L225 150H190L255 240H215L285 335H15L85 240H45L110 150H75Z" fill="#17694a" stroke="#1f8a61" stroke-width="8" stroke-linejoin="round"/>
+      <path id="estrela" d="M150 8l10 24 26 2-20 17 6 26-22-14-22 14 6-26-20-17 26-2z"/>
+    </svg>
+  </div>
+  <div id="recado" aria-live="polite">Toque em um enfeite ✨</div>
+  <button class="btn" id="vercarta" hidden>Abrir minha carta 💌</button>
+</section>
+
+<style>
+#carta{max-width:400px;background:var(--creme);color:#3b2a2a;border-radius:14px;padding:30px 24px;text-align:left;line-height:1.7;box-shadow:0 0 40px #ffd47966}
+#carta p{margin-bottom:14px}
+#carta .cursiva{color:var(--vermelho);font-size:2rem}
+</style>
+<section class="cena" id="c3" hidden>
+  <div id="carta">
+    <p class="cursiva" id="para">Feliz Natal!</p>
+    <p>Eu podia ter comprado qualquer coisa numa loja, mas queria te dar algo que fosse só seu.</p>
+    <p>Gosto do jeito que os dias ficam melhores quando você aparece neles. Gosto de falar com você sobre tudo e sobre nada.</p>
+    <p>Meu pedido de Natal é simples: mais momentos com você no ano que vem.</p>
+    <p class="cursiva" id="de">Com carinho ❤</p>
+  </div>
+  <button class="btn" id="fogos">Toque pra soltar fogos 🎆</button>
+  <p>Agora vem me contar o que achou 🥰</p>
+</section>
+
+<script>
+// ====== PERSONALIZE AQUI ======
+const NOME_DELA = "";   // ex.: "Ana"
+const SEU_NOME  = "";   // ex.: "Pedro"
+const RECADOS = [
+ ["❤","Seu sorriso é o meu enfeite favorito.","#e0475f"],
+ ["✨","Você deixa um dia comum com cara de feriado.","#e9a825"],
+ ["😂","Adoro rir com você, até das coisas mais bobas.","#2fa36b"],
+ ["🎧","Tem música que agora só me faz pensar em você.","#3f7fe0"],
+ ["🤗","Seu abraço é o melhor lugar pra passar o fim do ano.","#9b59d0"],
+ ["🍀","Que sorte a minha ter te encontrado.","#1fa7a7"],
+ ["🎁","O melhor presente deste Natal tem nome: o seu.","#e8702a"]
+];
+// ==============================
+const $=id=>document.getElementById(id);
+if(NOME_DELA){$("ola").textContent="Ei, "+NOME_DELA+"…";$("para").textContent="Feliz Natal, "+NOME_DELA+"!";}
+if(SEU_NOME)$("de").textContent="Com carinho, "+SEU_NOME+" ❤";
+
+// música: refrão de Jingle Bells, sintetizado
+let ac, tocando=false, timer;
+const N={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99};
+const MUS="E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2".split(" ");
+function nota(f,t,d,v=.07){const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+function toca(){let t=ac.currentTime+.1;for(const m of MUS){const d=parseFloat(m.slice(1))*.28;nota(N[m[0]],t,d*1.4);t+=d}timer=setTimeout(toca,(t-ac.currentTime+1.5)*1000)}
+function musica(on){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();clearTimeout(timer);tocando=on;if(on){ac.resume();toca()}else{ac.close();ac=null}}catch(e){}$("som").textContent=tocando?"🔊 música":"🔇 música"}
+$("som").onclick=()=>musica(!tocando);
+
+// neve e fogos
+const cv=$("ceu"),x=cv.getContext("2d");let W,H;
+function tam(){W=cv.width=innerWidth;H=cv.height=innerHeight}tam();addEventListener("resize",tam);
+const neve=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2.5+.8,v:Math.random()*.0012+.0005}));
+let fag=[];
+function explode(px,py){const cor=`hsl(${Math.random()*360} 95% 68%)`;for(let i=0;i<60;i++){const a=i/60*6.283,s=Math.random()*3+2;fag.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,vida:1,cor})}}
+function show(){for(let i=0;i<6;i++)setTimeout(()=>explode(W*(.15+Math.random()*.7),H*(.1+Math.random()*.45)),i*280)}
+function quadro(t){x.clearRect(0,0,W,H);x.fillStyle="#ffffffcc";for(const n of neve){n.y=(n.y+n.v)%1;x.beginPath();x.arc(n.x*W+Math.sin(t/1200+n.r*5)*12,n.y*H,n.r,0,7);x.fill()}
+fag=fag.filter(f=>f.vida>0);for(const f of fag){f.x+=f.vx;f.y+=f.vy;f.vy+=.05;f.vx*=.98;f.vida-=.012;x.globalAlpha=Math.max(f.vida,0);x.fillStyle=f.cor;x.beginPath();x.arc(f.x,f.y,2.5,0,7);x.fill()}x.globalAlpha=1;requestAnimationFrame(quadro)}
+requestAnimationFrame(quadro);
+
+// árvore
+const POS=[[150,110],[120,178],[182,200],[92,265],[160,262],[215,300],[105,312]];
+const acesas=new Set();let cena=1;
+function vai(n){cena=n;for(const i of [1,2,3])$("c"+i).hidden=i!==n;scrollTo(0,0)}
+function acende(i,b){acesas.add(i);b.classList.add("acesa");b.textContent=RECADOS[i][0];$("recado").textContent=RECADOS[i][1];$("conta").textContent=acesas.size+" de 7";if(acesas.size===7){$("estrela").classList.add("on");$("vercarta").hidden=false}}
+const bolas=POS.map(([px,py],i)=>{const b=document.createElement("button");b.className="bola";b.style.left=px/3+"%";b.style.top=py/3.9+"%";b.style.setProperty("--c",RECADOS[i][2]);b.setAttribute("aria-label","Enfeite "+(i+1));
+b.onclick=()=>{const nova=!acesas.has(i);acende(i,b);if(ac)nota(880+i*110,ac.currentTime,.6,.12);if(nova&&acesas.size===7){show();$("vercarta").scrollIntoView({behavior:"smooth",block:"nearest"})}};$("arvore").appendChild(b);return b});
+$("presente").onclick=()=>{vai(2);$("som").hidden=false;musica(true);explode(W/2,H/2)};
+$("vercarta").onclick=()=>{vai(3);show()};
+$("fogos").onclick=show;
+
+const hot=window.claude?.hot;
+hot?.snapshot(()=>({cena,a:[...acesas]}));
+const inicia=d=>{if(d?.cena>1){(d.a||[]).forEach(i=>acende(i,bolas[i]));vai(d.cena);$("som").hidden=false;musica(false)}};
+hot?.ready?hot.ready(inicia):inicia(hot?.data);
+</script>
+</body>
+</html>
