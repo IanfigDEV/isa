@@ -32,8 +32,8 @@ h1{font-size:2.7rem}h2{font-size:2.1rem}
 <button id="som" hidden>🔊 música</button>
 
 <section class="cena" id="c1">
-  <h1 id="ola">Ei, você…</h1>
-  <p>O Papai Noel passou aqui e deixou uma coisa com o seu nome.</p>
+  <h1 id="ola">Ei, Isa…</h1>
+  <p>O Papai Noel passou aqui e deixou uma coisa com o seu nome, amor.</p>
   <button id="presente" aria-label="Abrir o presente">
     <svg width="180" height="180" viewBox="0 0 180 180">
       <rect x="25" y="75" width="130" height="95" rx="8" fill="#c8324a"/>
@@ -66,7 +66,7 @@ h1{font-size:2.7rem}h2{font-size:2.1rem}
     </svg>
   </div>
   <div id="recado" aria-live="polite">Toque em um enfeite ✨</div>
-  <button class="btn" id="vercarta" hidden>Abrir minha carta 💌</button>
+  <button class="btn" id="vercarta" hidden>Tem mais, amor ➜</button>
 </section>
 
 <style>
@@ -74,11 +74,33 @@ h1{font-size:2.7rem}h2{font-size:2.1rem}
 #carta p{margin-bottom:14px}
 #carta .cursiva{color:var(--vermelho);font-size:2rem}
 </style>
+<style>
+.ficha{max-width:400px;background:#ffffff14;border:1px solid #ffd47955;border-radius:18px;padding:22px;line-height:1.6;text-align:left}
+.ficha p{margin-top:10px}
+</style>
+<section class="cena" id="c4" hidden>
+  <h2>Dra. Isabelly, me atende?</h2>
+  <p>Sei que você ainda vai ser uma psicóloga incrível,<br>então já quero ser seu primeiro paciente.</p>
+  <div class="ficha">
+    <p><b>Paciente:</b> alguém que não para de pensar em você.</p>
+    <p><b>Queixa principal:</b> sorri sozinho pro celular quando chega mensagem sua.</p>
+    <p><b>Histórico:</b> viu o seu sorriso uma vez e nunca mais se recuperou.</p>
+  </div>
+  <button class="btn" id="diag">Ver o diagnóstico 🧠</button>
+  <div class="ficha" id="laudo" hidden aria-live="polite">
+    <p><b>Diagnóstico:</b> Isabellite aguda. Sem cura, e o paciente nem quer.</p>
+    <p><b>Tratamento:</b> doses diárias de Isa, com abraço apertado e muito beijo.</p>
+    <p><b>Efeito Luan Santana:</b> seu sorriso foi um verdadeiro <i>Meteoro</i>: chegou e bagunçou tudo aqui dentro. ☄️</p>
+  </div>
+  <button class="btn" id="vaicarta" hidden>Abrir sua carta, Isa 💌</button>
+</section>
+
 <section class="cena" id="c3" hidden>
   <div id="carta">
-    <p class="cursiva" id="para">Feliz Natal!</p>
-    <p>Eu podia ter comprado qualquer coisa numa loja, mas queria te dar algo que fosse só seu.</p>
-    <p>Gosto do jeito que os dias ficam melhores quando você aparece neles. Gosto de falar com você sobre tudo e sobre nada.</p>
+    <p class="cursiva" id="para">Feliz Natal, Isa!</p>
+    <p>Amor, eu podia ter comprado qualquer coisa numa loja, mas queria te dar algo que fosse só seu.</p>
+    <p>Gosto do jeito que os dias ficam melhores quando você aparece neles. Gosto do seu sorriso, que desmonta qualquer mau humor meu. Gosto de falar com você sobre tudo e sobre nada.</p>
+    <p>E tenho muito orgulho do seu sonho. Quem te ouvir no consultório vai ter muita sorte, e eu quero estar torcendo por você em cada passo até lá.</p>
     <p>Meu pedido de Natal é simples: mais momentos com você no ano que vem.</p>
     <p class="cursiva" id="de">Com carinho ❤</p>
   </div>
@@ -88,16 +110,16 @@ h1{font-size:2.7rem}h2{font-size:2.1rem}
 
 <script>
 // ====== PERSONALIZE AQUI ======
-const NOME_DELA = "";   // ex.: "Ana"
+const NOME_DELA = "Isa";
 const SEU_NOME  = "";   // ex.: "Pedro"
 const RECADOS = [
- ["❤","Seu sorriso é o meu enfeite favorito.","#e0475f"],
+ ["❤","Amor, seu sorriso é o enfeite mais lindo deste Natal. Nenhum pisca-pisca chega perto.","#e0475f"],
  ["✨","Você deixa um dia comum com cara de feriado.","#e9a825"],
  ["😂","Adoro rir com você, até das coisas mais bobas.","#2fa36b"],
- ["🎧","Tem música que agora só me faz pensar em você.","#3f7fe0"],
+ ["🎤","Nem o Luan Santana, com o repertório inteiro, daria conta de cantar o quanto você é linda.","#3f7fe0"],
  ["🤗","Seu abraço é o melhor lugar pra passar o fim do ano.","#9b59d0"],
  ["🍀","Que sorte a minha ter te encontrado.","#1fa7a7"],
- ["🎁","O melhor presente deste Natal tem nome: o seu.","#e8702a"]
+ ["🎁","O melhor presente deste Natal tem nome: Isabelly.","#e8702a"]
 ];
 // ==============================
 const $=id=>document.getElementById(id);
@@ -127,12 +149,15 @@ requestAnimationFrame(quadro);
 // árvore
 const POS=[[150,110],[120,178],[182,200],[92,265],[160,262],[215,300],[105,312]];
 const acesas=new Set();let cena=1;
-function vai(n){cena=n;for(const i of [1,2,3])$("c"+i).hidden=i!==n;scrollTo(0,0)}
+function vai(n){cena=n;for(const i of [1,2,3,4])$("c"+i).hidden=i!==n;scrollTo(0,0)}
 function acende(i,b){acesas.add(i);b.classList.add("acesa");b.textContent=RECADOS[i][0];$("recado").textContent=RECADOS[i][1];$("conta").textContent=acesas.size+" de 7";if(acesas.size===7){$("estrela").classList.add("on");$("vercarta").hidden=false}}
 const bolas=POS.map(([px,py],i)=>{const b=document.createElement("button");b.className="bola";b.style.left=px/3+"%";b.style.top=py/3.9+"%";b.style.setProperty("--c",RECADOS[i][2]);b.setAttribute("aria-label","Enfeite "+(i+1));
 b.onclick=()=>{const nova=!acesas.has(i);acende(i,b);if(ac)nota(880+i*110,ac.currentTime,.6,.12);if(nova&&acesas.size===7){show();$("vercarta").scrollIntoView({behavior:"smooth",block:"nearest"})}};$("arvore").appendChild(b);return b});
 $("presente").onclick=()=>{vai(2);$("som").hidden=false;musica(true);explode(W/2,H/2)};
-$("vercarta").onclick=()=>{vai(3);show()};
+$("vercarta").onclick=()=>vai(4);
+$("diag").onclick=()=>{$("diag").hidden=true;$("laudo").hidden=false;$("vaicarta").hidden=false;for(let i=0;i<5;i++)setTimeout(meteoro,i*300);$("laudo").scrollIntoView({behavior:"smooth",block:"nearest"})};
+function meteoro(){const px=W*(.4+Math.random()*.6),py=Math.random()*H*.3;for(let i=0;i<30;i++)fag.push({x:px+i*5,y:py-i*3,vx:-6,vy:2,vida:1-i/32,cor:i<4?"#fff":"#ffb347"})}
+$("vaicarta").onclick=()=>{vai(3);show()};
 $("fogos").onclick=show;
 
 const hot=window.claude?.hot;
